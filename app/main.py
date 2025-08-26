@@ -26,7 +26,7 @@ def get_db() -> Generator:
 
 @app.get("/")
 def index() -> Any:
-    return {"message": "Hello world!"}
+    return {"message": "Hello world! This is a simple FastAPI app."}
 
 
 @app.get("/posts", response_model=List[schemas.Post], tags=["posts"])
