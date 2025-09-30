@@ -50,7 +50,10 @@ def create_post(*, db: Session = Depends(get_db), post_in: schemas.PostCreate) -
     tags=["posts"],
 )
 def update_post(
-    *, db: Session = Depends(get_db), id: UUID4, post_in: schemas.PostUpdate,
+    *,
+    db: Session = Depends(get_db),
+    id: UUID4,
+    post_in: schemas.PostUpdate,
 ) -> Any:
     post = actions.post.get(db=db, id=id)
     if not post:
